@@ -1,15 +1,6 @@
 name: docs
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - '*'
-  schedule:
-    - cron: "0 8 * 1-12 1"  # Every monday at 8 am
-  workflow_dispatch:
+on: push
 
 permissions:
   # To allow the workflow to push to the origin, when actions/checkout is used.
@@ -17,7 +8,7 @@ permissions:
 
 jobs:
   pre_ci:
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,13 +23,14 @@ jobs:
             echo "commit_message=$(git log --format=%B -n 1 HEAD^2)" >> $GITHUB_OUTPUT
           fi
     outputs:
-      commit_message:
-        echo "${{ steps.get_commit_message.outputs.commit_message }}"
+      commit_message: echo "${{ steps.get_commit_message.outputs.commit_message 
+        }}"
   build_docs:
     name: Documentation
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     needs: pre_ci
-    if: "contains(needs.pre_ci.outputs.commit_message, 'website_dev') || github.ref == 'refs/heads/master'"
+    if: "contains(needs.pre_ci.outputs.commit_message, 'website_dev') || github.ref
+      == 'refs/heads/master'"
     timeout-minutes: 120
     defaults:
       run:
